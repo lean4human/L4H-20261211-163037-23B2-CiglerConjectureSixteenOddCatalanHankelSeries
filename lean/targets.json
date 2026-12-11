@@ -24,6 +24,30 @@
           "value": "这一猜想把奇数次卡塔兰卷积的汉克尔行列式生成级数的统一有理形式，与其分子的精确次数及互反对称性联系起来。"
         }
       },
+      "review": {
+        "boundary_cases": "The order-one and shift-zero boundary, negative shifts permitted at higher order, and size zero all remain in the formal claim. At order one and shift zero the prescribed degree is one. The following shifted relation derived from Equation Twenty-Nine concerns positive shifts at order one.",
+        "correspondence": {
+          "conclusion": "For each allowed pair one nonzero complex polynomial equals the cleared formal generating series, has the printed actual degree and satisfies the general reciprocity condition and each of the three sufficient palindromic cases.",
+          "correspondence": "The Lean series identity is coefficientwise at all natural sizes, finite polynomial degree expresses the exact equality, and each residue and parity trigger is encoded as an implication concerning the same numerator.",
+          "definitions": "Use the Catalan series and its power coefficients, the zero extension, all finite Hankel determinants and their empty case from page one, and the second polygonal expression and reciprocal symmetry definitions on page nine.",
+          "hypotheses": "The integer index starts at one, and the integer shift starts at one minus that index. The reciprocal identities are evaluated at every nonzero complex argument.",
+          "reviewer": "site-review-fiduJI2opNBY1gNWvJK5-yMSkqT5u_Dp2MKaQPJoc-U",
+          "scope": "The target registers the whole printed conjecture. Its subsequent order-one comment and the explicit formulas for particular shifts are recorded as adjacent source material. The older topic registers the series and degree projection.",
+          "source_statement": "Johann Cigler, second arXiv version, Section Three, page ten, Conjecture Sixteen, Equation Thirty and all the accompanying degree and reciprocity clauses."
+        },
+        "dependencies": "The target uses Mathlib Catalan series, finite determinants, formal power series, polynomials and integer arithmetic. The upstream refutation is an independent proof reference, and the source’s classical evaluation is historical context.",
+        "domains": "The Hankel shift and both conjecture parameters are integers. The matrix size and the polynomial degree are natural numbers. The series and polynomial use complex coefficients, and the degree expression is compared using exact rational arithmetic.",
+        "evidence": {
+          "audit_sha256": "46b51ab7715eda13a00c99a3af25d5d671c12d52afbf70914165f68a7d8e004b",
+          "owner_pull_request": 1,
+          "proposal_sha256": "2e0853261d14c1bc7e969f42040d363df266a80963910e77140bf08b17473a6b"
+        },
+        "nonvacuity": "Both parameter bounds hold at index one and shift zero. The empty determinant and the multiplier each have constant coefficient one, and the claimed exact degree imposes an actual condition on the resulting numerator.",
+        "preparer": "site-publication-e0f2dff97eccfce1df660e6abf2e27f8cf3d8349",
+        "reviewer": "site-review-fiduJI2opNBY1gNWvJK5-yMSkqT5u_Dp2MKaQPJoc-U",
+        "source_sha256": "a7aa72b57569dcb62144aff0c647a356b0e24e9e803eb8268553e29efba228b4",
+        "target_digest": "99e664fc3a11247a826a9259410fecdc5e1d1f73f92be6d7ade141da45276ee0"
+      },
       "source": {
         "authors": [
           "Johann Cigler"
@@ -34,7 +58,7 @@
         "revision": "e0f2dff97eccfce1df660e6abf2e27f8cf3d8349",
         "sha256": "a7aa72b57569dcb62144aff0c647a356b0e24e9e803eb8268553e29efba228b4"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "99e664fc3a11247a826a9259410fecdc5e1d1f73f92be6d7ade141da45276ee0"
     }
   }
