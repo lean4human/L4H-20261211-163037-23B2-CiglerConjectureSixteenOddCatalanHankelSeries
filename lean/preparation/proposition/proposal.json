@@ -1,0 +1,141 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every pair of integers $k\\ge 1$ and $m\\ge 1-k$, does there exist a nonzero polynomial $Q=Q_{2k-1,m}\\in\\mathbb{C}[x]$ satisfying both equalities below and all the reciprocity requirements that follow?",
+      "id": "integer-domain-and-common-witness",
+      "lean_fragment": "  ∀ k m : ℤ, 1 ≤ k → 1 - k ≤ m → ∃ Q : Polynomial ℂ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $C_n$ be the Catalan numbers and $C(x)$ their formal generating series.\n\n$$\nC_n=\\frac{1}{n+1}\\binom{2n}{n},\n\\qquad C(x)=\\sum_{n\\ge 0} C_n x^n.\n$$",
+      "id": "catalan-series",
+      "lean_fragment": "  let catalanSeries : PowerSeries ℂ :=\n    PowerSeries.catalanSeries.map (Nat.castRingHom ℂ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a positive integer $r$ and an integer $t$, set $C_{r,t}=[x^t]C(x)^r$ when $t\\ge 0$ and $C_{r,t}=0$ when $t<0$. For an integer shift $m$ and a nonnegative integer $N$, use the following Hankel determinant. For $j\\ge 3$, the function $\\pi_j$ is the second polygonal-number expression.",
+      "id": "convolution-and-negative-indices",
+      "lean_fragment": "  let catalanPowerCoeff (r : ℕ) (t : ℤ) : ℂ :=\n    if 0 ≤ t then PowerSeries.coeff t.toNat (catalanSeries ^ r) else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a positive integer $r$ and an integer $t$, set $C_{r,t}=[x^t]C(x)^r$ when $t\\ge 0$ and $C_{r,t}=0$ when $t<0$. For an integer shift $m$ and a nonnegative integer $N$, use the following Hankel determinant. For $j\\ge 3$, the function $\\pi_j$ is the second polygonal-number expression.\n\n$$\nD_{r,m}(N)=\\det\\bigl(C_{r,i+j+m}\\bigr)_{0\\le i,j<N},",
+      "id": "hankel-determinants",
+      "lean_fragment": "  let hankel (r : ℕ) (m : ℤ) (N : ℕ) : ℂ :=\n    (Matrix.of fun i j : Fin N => catalanPowerCoeff r ((i : ℤ) + j + m)).det",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "D_{r,m}(N)=\\det\\bigl(C_{r,i+j+m}\\bigr)_{0\\le i,j<N},\n\\qquad D_{r,m}(0)=1,",
+      "id": "empty-determinant",
+      "lean_fragment": "  let hankel (r : ℕ) (m : ℤ) (N : ℕ) : ℂ :=\n    (Matrix.of fun i j : Fin N => catalanPowerCoeff r ((i : ℤ) + j + m)).det",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a positive integer $r$ and an integer $t$, set $C_{r,t}=[x^t]C(x)^r$ when $t\\ge 0$ and $C_{r,t}=0$ when $t<0$. For an integer shift $m$ and a nonnegative integer $N$, use the following Hankel determinant. For $j\\ge 3$, the function $\\pi_j$ is the second polygonal-number expression.\n\n$$\nD_{r,m}(N)=\\det\\bigl(C_{r,i+j+m}\\bigr)_{0\\le i,j<N},\n\\qquad D_{r,m}(0)=1,\n\\qquad \\pi_j(t)=\\frac{t((j-2)t+(j-4))}{2}.",
+      "id": "second-polygonal-expression",
+      "lean_fragment": "  let polygonalNumber (j t : ℤ) : ℚ :=\n    (t : ℚ) * (((j : ℚ) - 2) * (t : ℚ) + ((j : ℚ) - 4)) / 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\left(1+(-1)^k x^{2k-1}\\right)^{\\binom{k+m}{2}+1}\n\\sum_{N\\ge 0} D_{2k-1,m}(N)x^N=Q(x),\n\\qquad \\deg Q=\\pi_{2k+1}(m+k-1)+k.\n$$",
+      "id": "formal-generating-identity",
+      "lean_fragment": "  let hankelSeries (r : ℕ) (m : ℤ) : PowerSeries ℂ :=\n    PowerSeries.mk (hankel r m)\n  let polygonalNumber (j t : ℤ) : ℚ :=\n    (t : ℚ) * (((j : ℚ) - 2) * (t : ℚ) + ((j : ℚ) - 4)) / 2\n  let numeratorSeries (k m : ℤ) : PowerSeries ℂ :=\n    (1 + (-1 : PowerSeries ℂ) ^ k.toNat * PowerSeries.X ^ (2 * k - 1).toNat) ^\n      ((k + m).toNat.choose 2 + 1) * hankelSeries (2 * k - 1).toNat m\n  let palindromic (Q : Polynomial ℂ) : Prop :=\n    ∀ x : ℂ, x ≠ 0 → x ^ Q.natDegree * Q.eval x⁻¹ = Q.eval x\n  let skewPalindromic (Q : Polynomial ℂ) : Prop :=\n    ∀ x : ℂ, x ≠ 0 → x ^ Q.natDegree * Q.eval x⁻¹ = -Q.eval x\n  ∀ k m : ℤ, 1 ≤ k → 1 - k ≤ m → ∃ Q : Polynomial ℂ,\n    numeratorSeries k m = (Q : PowerSeries ℂ) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\qquad \\deg Q=\\pi_{2k+1}(m+k-1)+k.",
+      "id": "actual-polynomial-degree",
+      "lean_fragment": "    (∃ d : ℕ, Q.degree = (d : WithBot ℕ) ∧\n      (d : ℚ) = polygonalNumber (2 * k + 1) (m + k - 1) + (k : ℚ)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Writing $d=\\deg Q$, either $x^d Q(1/x)=Q(x)$ for every nonzero complex $x$ (palindromic) or $x^d Q(1/x)=-Q(x)$ for every nonzero complex $x$ (skew-palindromic). The polynomial must be palindromic in each of these cases:",
+      "id": "reciprocity-with-global-sign",
+      "lean_fragment": "  let palindromic (Q : Polynomial ℂ) : Prop :=\n    ∀ x : ℂ, x ≠ 0 → x ^ Q.natDegree * Q.eval x⁻¹ = Q.eval x\n  let skewPalindromic (Q : Polynomial ℂ) : Prop :=\n    ∀ x : ℂ, x ≠ 0 → x ^ Q.natDegree * Q.eval x⁻¹ = -Q.eval x\n  ∀ k m : ℤ, 1 ≤ k → 1 - k ≤ m → ∃ Q : Polynomial ℂ,\n    numeratorSeries k m = (Q : PowerSeries ℂ) ∧\n    (∃ d : ℕ, Q.degree = (d : WithBot ℕ) ∧\n      (d : ℚ) = polygonalNumber (2 * k + 1) (m + k - 1) + (k : ℚ)) ∧\n    (palindromic Q ∨ skewPalindromic Q) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "- $k\\equiv 1\\pmod{4}$ and $m$ is even.",
+      "id": "palindromic-index-one-residue",
+      "lean_fragment": "    (k % 4 = 1 → Even m → palindromic Q) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "- $k\\equiv 3\\pmod{4}$ and $m$ is odd.",
+      "id": "palindromic-index-three-residue",
+      "lean_fragment": "    (k % 4 = 3 → Odd m → palindromic Q) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "- The residue of $k$ modulo four is zero or two, and that of $m$ modulo four is zero or one.",
+      "id": "palindromic-index-even-residues",
+      "lean_fragment": "    (k % 4 = 0 ∨ k % 4 = 2 → m % 4 = 0 ∨ m % 4 = 1 → palindromic Q)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-e0f2dff97eccfce1df660e6abf2e27f8cf3d8349",
+  "reading": {
+    "en": {
+      "contribution": "The formalization defines the Catalan powers and shifted determinants directly, includes the empty determinant and every allowed integer shift, and records the exact degree and all the specified palindromic cases for the same numerator.",
+      "credit": "Johann Cigler posed this conjecture in the second arXiv version and recorded the classical order-one determinant evaluation. Trureturing formalized the refutation of the printed conjecture using the empty and singleton determinants.",
+      "motivation": "Cigler asks whether the full generating series of the Hankel determinants of every odd Catalan convolution power has a uniform rational form, with a prescribed exact numerator degree and reciprocal symmetry for each allowed shift.",
+      "statement": "For every pair of integers $k\\ge 1$ and $m\\ge 1-k$, does there exist a nonzero polynomial $Q=Q_{2k-1,m}\\in\\mathbb{C}[x]$ satisfying both equalities below and all the reciprocity requirements that follow?\n\n$$\n\\left(1+(-1)^k x^{2k-1}\\right)^{\\binom{k+m}{2}+1}\n\\sum_{N\\ge 0} D_{2k-1,m}(N)x^N=Q(x),\n\\qquad \\deg Q=\\pi_{2k+1}(m+k-1)+k.\n$$\n\nWriting $d=\\deg Q$, either $x^d Q(1/x)=Q(x)$ for every nonzero complex $x$ (palindromic) or $x^d Q(1/x)=-Q(x)$ for every nonzero complex $x$ (skew-palindromic). The polynomial must be palindromic in each of these cases:\n\n- $k\\equiv 1\\pmod{4}$ and $m$ is even.\n- $k\\equiv 3\\pmod{4}$ and $m$ is odd.\n- The residue of $k$ modulo four is zero or two, and that of $m$ modulo four is zero or one.",
+      "title": "Cigler’s Conjecture 16 on odd Catalan Hankel series"
+    },
+    "zh": {
+      "contribution": "形式化直接定义卡塔兰卷积幂及其位移行列式，纳入空行列式与所有允许的整数位移，并要求同一分子满足精确次数、互反性和原文列出的全部回文情形。",
+      "credit": "Johann Cigler 在论文第二版中提出这一猜想，并记载一阶卷积行列式的经典求值。Trureturing 利用空行列式和一阶方阵的行列式，形式化否证了原文所载的猜想。",
+      "motivation": "Cigler 询问，奇数次卡塔兰卷积的汉克尔行列式在每个允许的位移下，其完整生成级数是否具有统一的有理形式，且分子是否具有指定的精确次数和互反对称性。",
+      "statement": "对每一对满足 $k\\ge 1$ 和 $m\\ge 1-k$ 的整数 $k,m$，是否存在非零多项式 $Q=Q_{2k-1,m}\\in\\mathbb{C}[x]$，使下列两个等式及后述的互反性条件同时成立？\n\n$$\n\\left(1+(-1)^k x^{2k-1}\\right)^{\\binom{k+m}{2}+1}\n\\sum_{N\\ge 0} D_{2k-1,m}(N)x^N=Q(x),\n\\qquad \\deg Q=\\pi_{2k+1}(m+k-1)+k.\n$$\n\n记 $d=\\deg Q$。若对每个非零复数 $x$ 都有 $x^d Q(1/x)=Q(x)$，则称 $Q$ 为回文多项式。若对每个非零复数 $x$ 都有 $x^d Q(1/x)=-Q(x)$，则称 $Q$ 为反回文多项式。$Q$ 必须是这两类之一，且在下列每种情形下都必须是回文多项式。\n\n- $k\\equiv 1\\pmod{4}$，且 $m$ 为偶数。\n- $k\\equiv 3\\pmod{4}$，且 $m$ 为奇数。\n- $k$ 模四的余数为零或二，且 $m$ 模四的余数为零或一。",
+      "title": "Cigler 关于奇数次卡塔兰卷积的汉克尔级数的猜想 16"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-163037-23B2-CiglerConjectureSixteenOddCatalanHankelSeries",
+  "review_scope": {
+    "boundary_cases": "The order-one and shift-zero boundary, negative shifts permitted at higher order, and size zero all remain in the formal claim. At order one and shift zero the prescribed degree is one. The following shifted relation derived from Equation Twenty-Nine concerns positive shifts at order one.",
+    "correspondence": {
+      "conclusion": "For each allowed pair one nonzero complex polynomial equals the cleared formal generating series, has the printed actual degree and satisfies the general reciprocity condition and each of the three sufficient palindromic cases.",
+      "correspondence": "The Lean series identity is coefficientwise at all natural sizes, finite polynomial degree expresses the exact equality, and each residue and parity trigger is encoded as an implication concerning the same numerator.",
+      "definitions": "Use the Catalan series and its power coefficients, the zero extension, all finite Hankel determinants and their empty case from page one, and the second polygonal expression and reciprocal symmetry definitions on page nine.",
+      "hypotheses": "The integer index starts at one, and the integer shift starts at one minus that index. The reciprocal identities are evaluated at every nonzero complex argument.",
+      "reviewer": "site-review-fiduJI2opNBY1gNWvJK5-yMSkqT5u_Dp2MKaQPJoc-U",
+      "scope": "The target registers the whole printed conjecture. Its subsequent order-one comment and the explicit formulas for particular shifts are recorded as adjacent source material. The older topic registers the series and degree projection.",
+      "source_statement": "Johann Cigler, second arXiv version, Section Three, page ten, Conjecture Sixteen, Equation Thirty and all the accompanying degree and reciprocity clauses."
+    },
+    "dependencies": "The target uses Mathlib Catalan series, finite determinants, formal power series, polynomials and integer arithmetic. The upstream refutation is an independent proof reference, and the source’s classical evaluation is historical context.",
+    "domains": "The Hankel shift and both conjecture parameters are integers. The matrix size and the polynomial degree are natural numbers. The series and polynomial use complex coefficients, and the degree expression is compared using exact rational arithmetic.",
+    "nonvacuity": "Both parameter bounds hold at index one and shift zero. The empty determinant and the multiplier each have constant coefficient one, and the claimed exact degree imposes an actual condition on the resulting numerator.",
+    "preparer": "site-publication-e0f2dff97eccfce1df660e6abf2e27f8cf3d8349",
+    "reviewer": "site-review-fiduJI2opNBY1gNWvJK5-yMSkqT5u_Dp2MKaQPJoc-U",
+    "source_sha256": "a7aa72b57569dcb62144aff0c647a356b0e24e9e803eb8268553e29efba228b4",
+    "target_digest": "99e664fc3a11247a826a9259410fecdc5e1d1f73f92be6d7ade141da45276ee0"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Johann Cigler"
+    ],
+    "locator": "Section Three, Conjecture Sixteen, Equation Thirty and the ensuing degree and reciprocity clauses, page ten. See the definitions on pages one and nine.",
+    "path": "README.md",
+    "prior_credit": "Johann Cigler posed the conjecture and recorded the classical order-one determinant evaluation. Trureturing formalized the counterexample to the full printed assertion using the empty and singleton determinants.",
+    "revision": "e0f2dff97eccfce1df660e6abf2e27f8cf3d8349",
+    "sha256": "a7aa72b57569dcb62144aff0c647a356b0e24e9e803eb8268553e29efba228b4"
+  },
+  "source_digest": "a7aa72b57569dcb62144aff0c647a356b0e24e9e803eb8268553e29efba228b4",
+  "sources": {
+    "README.md": {
+      "sha256": "a7aa72b57569dcb62144aff0c647a356b0e24e9e803eb8268553e29efba228b4"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- The full assertion in Cigler's Conjecture 16, arXiv version two. -/\ndef wishpool_target_prop : Prop :=\n  let catalanSeries : PowerSeries ℂ :=\n    PowerSeries.catalanSeries.map (Nat.castRingHom ℂ)\n  let catalanPowerCoeff (r : ℕ) (t : ℤ) : ℂ :=\n    if 0 ≤ t then PowerSeries.coeff t.toNat (catalanSeries ^ r) else 0\n  let hankel (r : ℕ) (m : ℤ) (N : ℕ) : ℂ :=\n    (Matrix.of fun i j : Fin N => catalanPowerCoeff r ((i : ℤ) + j + m)).det\n  let hankelSeries (r : ℕ) (m : ℤ) : PowerSeries ℂ :=\n    PowerSeries.mk (hankel r m)\n  let polygonalNumber (j t : ℤ) : ℚ :=\n    (t : ℚ) * (((j : ℚ) - 2) * (t : ℚ) + ((j : ℚ) - 4)) / 2\n  let numeratorSeries (k m : ℤ) : PowerSeries ℂ :=\n    (1 + (-1 : PowerSeries ℂ) ^ k.toNat * PowerSeries.X ^ (2 * k - 1).toNat) ^\n      ((k + m).toNat.choose 2 + 1) * hankelSeries (2 * k - 1).toNat m\n  let palindromic (Q : Polynomial ℂ) : Prop :=\n    ∀ x : ℂ, x ≠ 0 → x ^ Q.natDegree * Q.eval x⁻¹ = Q.eval x\n  let skewPalindromic (Q : Polynomial ℂ) : Prop :=\n    ∀ x : ℂ, x ≠ 0 → x ^ Q.natDegree * Q.eval x⁻¹ = -Q.eval x\n  ∀ k m : ℤ, 1 ≤ k → 1 - k ≤ m → ∃ Q : Polynomial ℂ,\n    numeratorSeries k m = (Q : PowerSeries ℂ) ∧\n    (∃ d : ℕ, Q.degree = (d : WithBot ℕ) ∧\n      (d : ℚ) = polygonalNumber (2 * k + 1) (m + k - 1) + (k : ℚ)) ∧\n    (palindromic Q ∨ skewPalindromic Q) ∧\n    (k % 4 = 1 → Even m → palindromic Q) ∧\n    (k % 4 = 3 → Odd m → palindromic Q) ∧\n    (k % 4 = 0 ∨ k % 4 = 2 → m % 4 = 0 ∨ m % 4 = 1 → palindromic Q)\n",
+    "state": "preparing",
+    "target_digest": "99e664fc3a11247a826a9259410fecdc5e1d1f73f92be6d7ade141da45276ee0"
+  },
+  "target_id": "proposition"
+}
