@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-163037-23B2-CiglerConjectureSixteenOddCatalanHankelSeries",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every pair of integers $k\\ge 1$ and $m\\ge 1-k$, does there exist a nonzero polynomial $Q=Q_{2k-1,m}\\in\\mathbb{C}[x]$ satisfying both equalities below and all the reciprocity requirements that follow?\n\n$$\n\\left(1+(-1)^k x^{2k-1}\\right)^{\\binom{k+m}{2}+1}\n\\sum_{N\\ge 0} D_{2k-1,m}(N)x^N=Q(x),\n\\qquad \\deg Q=\\pi_{2k+1}(m+k-1)+k.\n$$\n\nWriting $d=\\deg Q$, either $x^d Q(1/x)=Q(x)$ for every nonzero complex $x$ (palindromic) or $x^d Q(1/x)=-Q(x)$ for every nonzero complex $x$ (skew-palindromic). The polynomial must be palindromic in each of these cases:\n\n- $k\\equiv 1\\pmod{4}$ and $m$ is even.\n- $k\\equiv 3\\pmod{4}$ and $m$ is odd.\n- The residue of $k$ modulo four is zero or two, and that of $m$ modulo four is zero or one.",
+          "title": "Cigler’s Conjecture 16 on odd Catalan Hankel series",
+          "value": "The assertion couples a uniform rational generating function for odd Catalan-power Hankel determinants with an exact degree and reciprocal symmetry for its numerator."
+        },
+        "zh": {
+          "statement": "对每一对满足 $k\\ge 1$ 和 $m\\ge 1-k$ 的整数 $k,m$，是否存在非零多项式 $Q=Q_{2k-1,m}\\in\\mathbb{C}[x]$，使下列两个等式及后述的互反性条件同时成立？\n\n$$\n\\left(1+(-1)^k x^{2k-1}\\right)^{\\binom{k+m}{2}+1}\n\\sum_{N\\ge 0} D_{2k-1,m}(N)x^N=Q(x),\n\\qquad \\deg Q=\\pi_{2k+1}(m+k-1)+k.\n$$\n\n记 $d=\\deg Q$。若对每个非零复数 $x$ 都有 $x^d Q(1/x)=Q(x)$，则称 $Q$ 为回文多项式。若对每个非零复数 $x$ 都有 $x^d Q(1/x)=-Q(x)$，则称 $Q$ 为反回文多项式。$Q$ 必须是这两类之一，且在下列每种情形下都必须是回文多项式。\n\n- $k\\equiv 1\\pmod{4}$，且 $m$ 为偶数。\n- $k\\equiv 3\\pmod{4}$，且 $m$ 为奇数。\n- $k$ 模四的余数为零或二，且 $m$ 模四的余数为零或一。",
+          "title": "Cigler 关于奇数次卡塔兰卷积的汉克尔级数的猜想 16",
+          "value": "这一猜想把奇数次卡塔兰卷积的汉克尔行列式生成级数的统一有理形式，与其分子的精确次数及互反对称性联系起来。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Johann Cigler"
+        ],
+        "locator": "Section Three, Conjecture Sixteen, Equation Thirty and the ensuing degree and reciprocity clauses, page ten. See the definitions on pages one and nine.",
+        "path": "README.md",
+        "prior_credit": "Johann Cigler posed the conjecture and recorded the classical order-one determinant evaluation. Trureturing formalized the counterexample to the full printed assertion using the empty and singleton determinants.",
+        "revision": "e0f2dff97eccfce1df660e6abf2e27f8cf3d8349",
+        "sha256": "a7aa72b57569dcb62144aff0c647a356b0e24e9e803eb8268553e29efba228b4"
+      },
+      "state": "preparing",
+      "target_digest": "99e664fc3a11247a826a9259410fecdc5e1d1f73f92be6d7ade141da45276ee0"
+    }
+  }
 }
